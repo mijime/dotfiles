@@ -1,8 +1,8 @@
 [Unit]
-Description=Sync free/cheap model subagents from the OpenCode catalog
-Documentation=file:%h/.config/opencode/scripts/sync-free-agents.sh
+Description=Sync selected model subagents from the OpenCode catalog
+Documentation=file:%h/.config/opencode/scripts/sync-free-agents.mjs
 
 [Service]
 Type=oneshot
 Environment=PATH=%h/.local/share/mise/shims:%h/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=%h/.config/opencode/scripts/sync-free-agents.sh --verbose
+ExecStart=%h/.config/opencode/scripts/sync-free-agents.mjs --verbose
