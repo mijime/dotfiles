@@ -1,0 +1,6 @@
+[tools]
+chezmoi = "latest"
+"npm:@opencode/browse" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["browse"], allow_low_downloads = true }
+
+[settings]
+experimental = true

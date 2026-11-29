@@ -11,10 +11,14 @@ Principle: manage only files that differ from Omarchy defaults
 |------|-------|
 | OpenCode | `opencode.json` (templated homeDir), `cli.json`, `plugins/dsh-task.ts`, `scripts/sync-free-agents.mjs` (node) + weekly timer units, `opencode-serve.service` |
 | Omarchy shell | `omarchy/shell.json` (bar layout: Tokyo clock, weather, tailscale, agents widgets; idle settings) |
+| Global mise | `~/.config/mise/config.toml`: `chezmoi` + `npm:@opencode/browse` (lazy, auto-update) |
 
 ## Tooling (mise)
 
-- The global mise config (`~/.config/mise/config.toml`) holds only `chezmoi`.
+- The global mise config (`~/.config/mise/config.toml`, managed by this repo)
+  declares `chezmoi` and `npm:@opencode/browse` (lazy, auto-update,
+  low-download approval). The OpenCode MCP entry points at the mise shim
+  `~/.local/share/mise/shims/browse`, which resolves from any directory.
 - OpenCode CLI, gh, node, uv and the other agent CLIs come from Omarchy's
   mise catalog (`/etc/mise/conf.d/omarchy-tools.toml`): lazy installs with
   `minimum_release_age = "0s"` and `auto_update`.
