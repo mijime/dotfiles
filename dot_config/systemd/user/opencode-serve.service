@@ -1,0 +1,14 @@
+[Unit]
+Description=OpenCode headless server (tailscale)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/mise/shims/opencode serve
+EnvironmentFile=-%h/.config/opencode/server.env
+WorkingDirectory=%h
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target
