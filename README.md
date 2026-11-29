@@ -9,7 +9,7 @@ Principle: manage only files that differ from Omarchy defaults
 
 | Area | Files |
 |------|-------|
-| OpenCode | `opencode.json` (templated homeDir), `cli.json`, `plugins/dsh-task.ts`, `scripts/sync-free-agents.sh` + weekly timer units, `opencode-serve.service` |
+| OpenCode | `opencode.json` (templated homeDir), `cli.json`, `plugins/dsh-task.ts`, `scripts/sync-free-agents.mjs` (node) + weekly timer units, `opencode-serve.service` |
 | Omarchy shell | `omarchy/shell.json` (bar layout: Tokyo clock, weather, tailscale, agents widgets; idle settings) |
 
 ## Tooling (mise)
@@ -22,8 +22,9 @@ Principle: manage only files that differ from Omarchy defaults
 
 ## Subagent catalog
 
-`scripts/sync-free-agents.sh` regenerates `~/.config/opencode/agents/` from the
-provider model catalogs:
+`scripts/sync-free-agents.mjs` regenerates `~/.config/opencode/agents/` from the
+provider model catalogs, running on node from the Omarchy mise catalog (no npm
+dependencies):
 
 - opencode-go: free models + contributor models
 - opencode (Zen): alpha and beta models
@@ -44,7 +45,7 @@ via `mise x apm -- apm install -g --target opencode`.
 mise use -g chezmoi
 chezmoi init --apply https://github.com/mijime/dotfiles.git
 systemctl --user enable --now opencode-sync-free-agents.timer
-~/.config/opencode/scripts/sync-free-agents.sh   # generate agents/ catalog
+~/.config/opencode/scripts/sync-free-agents.mjs   # generate agents/ catalog
 ```
 
 On my main machine the source lives at `~/src/github.com/mijime/dotfiles`
@@ -54,6 +55,10 @@ source location; both work.
 ## Manual setup (deliberately NOT in the repo)
 
 - `~/.config/opencode/server.env` — secrets for `opencode-serve`
+- `browse` CLI (browser-extension pairing):
+  `curl -fsSL https://opencode.ai/browse/install | bash`
+  The MCP entry itself already comes from this repo; this installs the
+  self-updating binary and pairs the Chrome extension.
 - `~/.config/systemd/user/opencode-serve.service.d/override.conf` —
   machine-specific bind address, e.g.
   `ExecStart=%h/.local/share/mise/shims/opencode serve --hostname <tailscale-ip> --port 4096`
