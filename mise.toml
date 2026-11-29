@@ -1,2 +1,12 @@
 [tools]
 chezmoi = "latest"
+
+# One-time provisioning for a new machine, after `chezmoi init --apply`.
+# Run from this repo: mise run bootstrap
+[tasks.bootstrap]
+description = "Provision this machine: browse CLI, agent-sync timer, agent catalog"
+run = [
+  "npx -y @opencode/browse install -a opencode --no-wait",
+  "systemctl --user enable --now opencode-sync-free-agents.timer",
+  "$HOME/.config/opencode/scripts/sync-free-agents.mjs",
+]

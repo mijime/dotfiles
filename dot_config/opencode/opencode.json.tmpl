@@ -47,7 +47,9 @@
         ],
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update"
-        }
+        },
+        "cwd": "{{ .chezmoi.homeDir }}",
+        "pool": true
       }
     }
   }

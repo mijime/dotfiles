@@ -44,9 +44,12 @@ via `mise x apm -- apm install -g --target opencode`.
 ```sh
 mise use -g chezmoi
 chezmoi init --apply https://github.com/mijime/dotfiles.git
-systemctl --user enable --now opencode-sync-free-agents.timer
-~/.config/opencode/scripts/sync-free-agents.mjs   # generate agents/ catalog
+cd "$(chezmoi source-path)" && mise run bootstrap
 ```
+
+`mise run bootstrap` provisions the machine: installs the `browse` CLI and
+registers it (pairs the Chrome extension), enables the weekly agent-sync
+timer, and regenerates the agent catalog.
 
 On my main machine the source lives at `~/src/github.com/mijime/dotfiles`
 (via `~/.config/chezmoi/chezmoi.toml`). Fresh machines can keep the default
@@ -55,10 +58,8 @@ source location; both work.
 ## Manual setup (deliberately NOT in the repo)
 
 - `~/.config/opencode/server.env` — secrets for `opencode-serve`
-- `browse` CLI (browser-extension pairing): `npx @opencode/browse install`
-  Installs the self-updating binary to `~/.local/bin/browse` (the path the
-  MCP entry expects) and pairs the Chrome extension. Avoids piping a remote
-  script into a shell; the `curl | bash` one-liner also works if preferred.
+- `browse` extension pairing: if `mise run bootstrap` could not finish
+  pairing the Chrome extension, `browse pair` prints a one-time code
 - `~/.config/systemd/user/opencode-serve.service.d/override.conf` —
   machine-specific bind address, e.g.
   `ExecStart=%h/.local/share/mise/shims/opencode serve --hostname <tailscale-ip> --port 4096`
