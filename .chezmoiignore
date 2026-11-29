@@ -1,0 +1,17 @@
+.git/
+.gitignore
+mise.toml
+
+# opencode: secrets, local service registration, generated agents
+.config/opencode/server.env
+.config/opencode/service.json
+.config/opencode/agents/
+.config/opencode/node_modules/
+.config/opencode/package*.json
+
+# machine-specific (set up per machine; see README)
+.config/systemd/user/opencode-serve.service.d/
+
+# build/development artifacts
+*.orig
+tmp/

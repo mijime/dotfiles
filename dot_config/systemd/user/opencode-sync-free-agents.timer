@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly refresh of OpenCode free-model subagents
+
+[Timer]
+OnCalendar=Mon 09:00
+AccuracySec=5min
+# Catch up after a missed run (machine off or suspended).
+Persistent=true
+
+[Install]
+WantedBy=timers.target
