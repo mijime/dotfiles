@@ -55,10 +55,10 @@ source location; both work.
 ## Manual setup (deliberately NOT in the repo)
 
 - `~/.config/opencode/server.env` — secrets for `opencode-serve`
-- `browse` CLI (browser-extension pairing):
-  `curl -fsSL https://opencode.ai/browse/install | bash`
-  The MCP entry itself already comes from this repo; this installs the
-  self-updating binary and pairs the Chrome extension.
+- `browse` CLI (browser-extension pairing): `npx @opencode/browse install`
+  Installs the self-updating binary to `~/.local/bin/browse` (the path the
+  MCP entry expects) and pairs the Chrome extension. Avoids piping a remote
+  script into a shell; the `curl | bash` one-liner also works if preferred.
 - `~/.config/systemd/user/opencode-serve.service.d/override.conf` —
   machine-specific bind address, e.g.
   `ExecStart=%h/.local/share/mise/shims/opencode serve --hostname <tailscale-ip> --port 4096`
