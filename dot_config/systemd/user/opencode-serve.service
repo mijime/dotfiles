@@ -4,7 +4,7 @@ After=graphical-session.target
 
 [Service]
 Type=simple
-ExecStart=%h/.local/share/mise/shims/opencode serve
+ExecStart=/usr/bin/opencode serve --service --hostname 127.0.0.1 --port 4096
 EnvironmentFile=-%h/.config/opencode/server.env
 WorkingDirectory=%h
 Restart=on-failure
