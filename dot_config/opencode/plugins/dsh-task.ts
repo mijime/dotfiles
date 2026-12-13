@@ -5,12 +5,13 @@
 import { Plugin } from "@opencode/plugin"
 import { spawn } from "node:child_process"
 import { stat } from "node:fs/promises"
-import { isAbsolute, resolve, sep } from "node:path"
+import { homedir } from "node:os"
+import { isAbsolute, join, resolve, sep } from "node:path"
 
 const CONTAINER = process.env.DSH_CONTAINER ?? "dsh-web"
 const PROFILE = process.env.DSH_PROFILE ?? "headless"
 const BASE_PATCH = process.env.DSH_PATCH ?? "/config/dsh-provider.patch.yml"
-const WORKSPACE = process.env.DSH_WORKSPACE ?? `${process.env.HOME ?? "/home/mijime"}/src`
+const WORKSPACE = process.env.DSH_WORKSPACE ?? join(homedir(), "src")
 const TIMEOUT_MS = Number(process.env.DSH_TIMEOUT_MS ?? 900000)
 
 const SCRIPT = `
