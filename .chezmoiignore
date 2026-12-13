@@ -6,6 +6,8 @@ mise.toml
 # opencode: secrets, local service registration, generated agents
 .config/opencode/server.env
 .config/opencode/service.json
+# TUI state, rewritten by opencode and by herdr's integration
+.config/opencode/cli.json
 .config/opencode/agents/
 .config/opencode/node_modules/
 .config/opencode/package*.json
