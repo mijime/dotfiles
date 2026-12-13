@@ -55,9 +55,9 @@ cd "$(chezmoi source-path)" && mise run bootstrap
 registers it (pairs the Chrome extension), enables the weekly agent-sync
 timer, and regenerates the agent catalog.
 
-On my main machine the source lives at `~/src/github.com/mijime/dotfiles`
-(via `~/.config/chezmoi/chezmoi.toml`). Fresh machines can keep the default
-source location; both work.
+The source lives in chezmoi's default location, `~/.local/share/chezmoi`
+(`chezmoi source-path` prints it); no `chezmoi.toml` override is needed. A
+different location works too if you set `sourceDir` yourself.
 
 ## Manual setup (deliberately NOT in the repo)
 
