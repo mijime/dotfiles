@@ -10,5 +10,23 @@ WorkingDirectory=%h
 Restart=on-failure
 RestartSec=5
 
+# Sandbox (L1). The agent's shell/read/write tools run in this unit, so this
+# is the boundary that matters. Home is read-only except what OpenCode and
+# builds need; credentials the agent has no business reading are masked out.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/src %h/.cache %h/.config/opencode %h/.local/share/opencode %h/.local/state/opencode %h/.local/share/mise %h/.local/state/mise /tmp
+InaccessiblePaths=-%h/.ssh -%h/.gnupg -%h/.aws -%h/.config/gcloud -%h/.kube -%h/.docker/config.json -%t/gnupg -%t/keyring
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
 [Install]
 WantedBy=graphical-session.target
