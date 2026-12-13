@@ -84,7 +84,7 @@ export default Plugin.define({
         name: "dsh_task",
         description:
           "Delegate one self-contained coding task to a DeepSeek Harness (dsh) agent in the local podman container. " +
-          "The child runs with a fresh context, its own tools, and the same filesystem view as the host under ~/src. " +
+          "The child runs with a fresh context, its own tools, and the same filesystem view as the host. " +
           "Use it for independent work that can be described in a single prompt: investigations, test runs, " +
           "small isolated changes. It returns only the final answer, so state the expected output format in the task. " +
           "The child cannot ask you questions and does not see this conversation.",
@@ -100,7 +100,7 @@ export default Plugin.define({
             cwd: {
               type: "string",
               description:
-                "Absolute working directory for the child. Must be inside the dsh workspace (~/src). " +
+                "Absolute working directory for the child. Must be inside the dsh workspace. " +
                 "Defaults to that workspace root.",
             },
             model: {
