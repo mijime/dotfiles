@@ -2,12 +2,27 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "opencode-go/deepseek-v4.1-flash",
   "default_agent": "plan",
+  "update": "disable",
+  "share": "disabled",
+  "compaction": {
+    "auto": true,
+    "buffer": "15%"
+  },
+  "watcher": {
+    "ignore": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/build/**",
+      "**/.next/**",
+      "**/target/**",
+      "**/.cache/**"
+    ]
+  },
   "agents": {
     "plan": {
       "model": "opencode-go/glm-5.3"
     }
   },
-  "share": "disabled",
   "permissions": [
     { "action": "shell", "resource": "git push *", "effect": "ask" },
     { "action": "shell", "resource": "git -C * push *", "effect": "ask" },
