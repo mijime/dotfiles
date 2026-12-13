@@ -1,6 +1,13 @@
 [tools]
+go = "latest"
+node = "latest"
+opencode = { version = "latest", allow_builds = ["@opencode/cli"] }
 chezmoi = "latest"
 "npm:@opencode/browse" = { version = "latest", lazy = true, auto_update = "4h", lazy_bins = ["browse"], allow_low_downloads = true }
+# Cyroit: 日本語等幅フォント。通常版と TM (ターミナル対応版) だけを fontconfig に登録する
+"http:cyroit" = { version = "latest", url = "https://github.com/omonomo/Cyroit/releases/download/v{{ version }}/Cyroit_v{{ version }}.zip", version_list_url = "https://api.github.com/repos/omonomo/Cyroit/releases", version_json_path = ".[].tag_name", version_order = "semver", minimum_release_age = "0d", postinstall = "d=\"$HOME/.local/share/fonts/Cyroit\"; mkdir -p \"$d\"; rm -f \"$d\"/*.ttf; for f in \"$MISE_TOOL_INSTALL_PATH\"/*.ttf \"$MISE_TOOL_INSTALL_PATH\"/TM/*.ttf; do [ -e \"$f\" ] && ln -sf \"$f\" \"$d/\"; done; fc-cache -f \"$d\" >/dev/null" }
 
 [settings]
 experimental = true
+
+[settings.upgrade]
