@@ -6,7 +6,13 @@
 	ci = commit
 	st = status
 [init]
-	defaultBranch = master
+	defaultBranch = main
+[core]
+	quotepath = false
+[fetch]
+	prune = true
+[rebase]
+	autoStash = true
 [pull]
 	rebase = true 			 # Rebase (instead of merge) on pull
 [push]
